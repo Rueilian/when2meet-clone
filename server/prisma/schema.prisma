@@ -1,0 +1,28 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Event {
+  id             String         @id @default(cuid())
+  name           String
+  dates          String
+  timeStart      Int
+  timeEnd        Int
+  createdAt      DateTime       @default(now())
+  availabilities Availability[]
+}
+
+model Availability {
+  id        String   @id @default(cuid())
+  eventId   String
+  name      String
+  slots     String
+  createdAt DateTime @default(now())
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
